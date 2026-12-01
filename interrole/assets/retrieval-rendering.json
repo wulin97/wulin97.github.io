@@ -1,0 +1,22 @@
+{
+  "push-ours": {
+    "geometry": "two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G043T001A007R018__original/vertices.npz",
+    "sha256": "5f25a7bfe9619d36c5bcb619beb19a63118a17cde778b70501be96beb617693c",
+    "renderer": "axis_fixed_cpu_960x720_16samples_v1"
+  },
+  "push-baseline": {
+    "geometry": "two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G046T001A007R014__original/vertices.npz",
+    "sha256": "15b3d83586d4e4650f3ca4e62086871294243686938446b0b0f7d1d5864f6330",
+    "renderer": "axis_fixed_cpu_960x720_16samples_v1"
+  },
+  "pull-ours": {
+    "geometry": "two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G048T001A008R019__swapped/vertices.npz",
+    "sha256": "ffbd6e261331ce5445284427356f5a4a0034054da041e6108c8ecc9a9b61b6b6",
+    "renderer": "axis_fixed_cpu_960x720_16samples_v1"
+  },
+  "pull-baseline": {
+    "geometry": "two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G059T000A008R029__swapped/vertices.npz",
+    "sha256": "e8567c85a48e66e04818f1bb11c3822a88f50fd47944a0b926484a619dec31de",
+    "renderer": "axis_fixed_cpu_960x720_16samples_v1"
+  }
+}

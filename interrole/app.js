@@ -37,8 +37,9 @@ function colorPeople(text) {
 function loadVideo(video, stem, play = false) {
   const shouldPlay = play || !video.paused;
   video.pause();
-  video.poster = `assets/${stem}.webp`;
-  video.src = `assets/${stem}.mp4`;
+  const revision = stem.startsWith('retrieve-') ? '?v=axis-fixed-1' : '';
+  video.poster = `assets/${stem}.webp${revision}`;
+  video.src = `assets/${stem}.mp4${revision}`;
   video.load();
   if (shouldPlay && !reducedMotion) video.play().catch(() => {});
 }
@@ -209,22 +210,50 @@ $('#metric-select').addEventListener('change', renderResults);
 updateMetricOptions(); renderResults();
 
 let retrievalCase = 'push';
-const retrievalQueries = {
-  push: 'Person 1 pushes Person 2’s left arm, causing Person 2 to take a few steps to the right.',
-  pull: 'Person 2 steps forward and holds Person 1’s right elbow joint with both hands, pulling Person 1 towards themselves.'
+const retrievalEvidence = {
+  "push": {
+    "query": "Person 1 pushes Person 2's left arm, causing Person 2 to take a few steps to the right.",
+    "source": "Main paper",
+    "ours": {
+      "sample": "G043T001A007R018__original",
+      "annotation": "Person 1 pushes Person 2's hand from the side, causing Person 2 to be pushed to the side."
+    },
+    "baseline": {
+      "sample": "G046T001A007R014__original",
+      "annotation": "Person 2 pushes Person 1 towards Person 1's back, and Person 1 walks forward."
+    }
+  },
+  "pull": {
+    "query": "Person 2 steps forward and holds Person 1's right elbow joint with both hands, pulling Person 1 towards themselves.",
+    "source": "Supplementary material",
+    "ours": {
+      "sample": "G048T001A008R019__swapped",
+      "annotation": "Person 2 walks up to Person 1, holds their hand, and pulls them forward."
+    },
+    "baseline": {
+      "sample": "G059T000A008R029__swapped",
+      "annotation": "Person 1 pulls Person 2, and Person 2 raises his hands and moves forward."
+    }
+  }
 };
 function renderRetrieval() {
-  $('#retrieval-query').innerHTML = colorPeople(retrievalQueries[retrievalCase]);
+  $('#retrieval-query').innerHTML = colorPeople(retrievalEvidence[retrievalCase].query);
   for (const who of ['ours','baseline']) {
     loadVideo($(`#retrieval-${who}`), `retrieve-${retrievalCase}-${who}`);
     loadVideo($(`#robot-${who}`), `robot-${retrievalCase}-${who}`);
+    $(`#robot-${who}`).poster = `assets/robot-${retrievalCase}-${who}-paper.webp`;
     $(`#retrieval-${who}`).setAttribute('aria-label', `${who === 'ours' ? 'InterRole' : 'LLaMMo'} ${retrievalCase} retrieved motion`);
     $(`#robot-${who}`).setAttribute('aria-label', `${who === 'ours' ? 'InterRole' : 'LLaMMo'} ${retrievalCase} simulated robot execution`);
   }
-  $('#retrieval-ours-caption').textContent = retrievalCase === 'push' ? 'Person 1 acts on Person 2, as requested.' : 'Person 2 pulls Person 1, as requested.';
-  $('#retrieval-baseline-caption').textContent = retrievalCase === 'push' ? 'The action is a push, but Person 2 acts on Person 1.' : 'The action is a pull, but Person 1 acts on Person 2.';
+  const entry = retrievalEvidence[retrievalCase];
+  for (const who of ['ours', 'baseline']) {
+    $(`#retrieval-${who}-caption`).innerHTML = colorPeople(entry[who].annotation);
+  }
+  $('#retrieval-source').textContent = `${entry.source} · Relation query · Blue = Person 1; orange = Person 2. InterRole: ${entry.ours.sample}; LLaMMo: ${entry.baseline.sample}.`;
+
 }
 wireTabs('#retrieval-cases', tab => { retrievalCase = tab.dataset.retrievalCase; renderRetrieval(); });
+renderRetrieval();
 
 // Verbatim outputs: figures/fig_crossdataset_supp.tex, InterHuman 631.
 const transferOutputs = {

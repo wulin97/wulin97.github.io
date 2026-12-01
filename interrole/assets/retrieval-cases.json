@@ -1,0 +1,26 @@
+{
+  "push": {
+    "query": "Person 1 pushes Person 2's left arm, causing Person 2 to take a few steps to the right.",
+    "source": "Main paper",
+    "ours": {
+      "sample": "G043T001A007R018__original",
+      "annotation": "Person 1 pushes Person 2's hand from the side, causing Person 2 to be pushed to the side."
+    },
+    "baseline": {
+      "sample": "G046T001A007R014__original",
+      "annotation": "Person 2 pushes Person 1 towards Person 1's back, and Person 1 walks forward."
+    }
+  },
+  "pull": {
+    "query": "Person 2 steps forward and holds Person 1's right elbow joint with both hands, pulling Person 1 towards themselves.",
+    "source": "Supplementary material",
+    "ours": {
+      "sample": "G048T001A008R019__swapped",
+      "annotation": "Person 2 walks up to Person 1, holds their hand, and pulls them forward."
+    },
+    "baseline": {
+      "sample": "G059T000A008R029__swapped",
+      "annotation": "Person 1 pulls Person 2, and Person 2 raises his hands and moves forward."
+    }
+  }
+}
