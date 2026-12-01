@@ -22,7 +22,6 @@ Humanoid Interaction is currently reserved for future public work.
   venue="arXiv preprint"
   project="https://virgo-humanoid.github.io/"
   paper="https://arxiv.org/abs/2611.35328"
-  <!-- code="https://virgo-humanoid.github.io/" -->
   citation="6w59cyEAAAAJ:eQOLeE2rZwMC"
   description=""
 %}

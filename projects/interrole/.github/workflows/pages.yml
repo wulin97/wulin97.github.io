@@ -1,0 +1,46 @@
+name: Deploy static project page
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          page_source=.
+          if [[ ! -f index.html ]]; then
+            page_source=aaa_latex/webpage/intereole
+          fi
+          mkdir -p _site
+          cp "$page_source/index.html" "$page_source/styles.css" "$page_source/app.js" _site/
+          cp -R "$page_source/assets" _site/assets
+          touch _site/.nojekyll
+      - name: Upload page
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
