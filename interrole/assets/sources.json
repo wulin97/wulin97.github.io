@@ -1,0 +1,52 @@
+{
+  "paper_title": "InterRole: Late-Binding Interaction Evidence for Participant-Grounded Two-Person Motion Understanding",
+  "media": {
+    "demo.mp4": "demo/demo_video.mp4",
+    "bend-original.mp4": "videos/qualitative/case_bend_normal.mp4",
+    "bend-swapped.mp4": "videos/qualitative/case_bend_swap.mp4",
+    "massage-original.mp4": "videos/qualitative/case_massage_normal.mp4",
+    "massage-swapped.mp4": "videos/qualitative/case_massage_swap.mp4",
+    "push-original.mp4": "videos/qualitative_supp/G001T001A007R011_normal.mp4",
+    "push-swapped.mp4": "videos/qualitative_supp/G001T001A007R011_swap.mp4",
+    "retrieve-push-ours.mp4": "videos/retrieval/top1/push_interrole.mp4",
+    "retrieve-push-baseline.mp4": "videos/retrieval/top1/push_llammo_style.mp4",
+    "retrieve-pull-ours.mp4": "videos/retrieval/top1/pull_interrole.mp4",
+    "retrieve-pull-baseline.mp4": "videos/retrieval/top1/pull_llammo_style.mp4",
+    "robot-push-ours.mp4": "figures/retrieval/top1_robot/G043T001A007R018__original__retarget_vs_rl.mp4",
+    "robot-push-baseline.mp4": "figures/retrieval/top1_robot/G046T001A007R014__original__retarget_vs_rl.mp4",
+    "robot-pull-ours.mp4": "figures/retrieval/top1_robot/G048T001A008R019__swapped__retarget_vs_rl.mp4",
+    "robot-pull-baseline.mp4": "figures/retrieval/top1_robot/G059T000A008R029__swapped__retarget_vs_rl.mp4",
+    "transfer-original.mp4": "videos/crossdataset/ih631_normal.mp4",
+    "transfer-swapped.mp4": "videos/crossdataset/ih631_swap.mp4"
+  },
+  "content_sources": [
+    "sec/0_abstract.tex",
+    "sec/3_method.tex",
+    "sec/4_experiment.tex",
+    "figures/fig_qualitative.tex",
+    "figures/fig_qualitative_supp_more.tex",
+    "figures/fig_retrieval_main.tex",
+    "figures/fig_robot_supp.tex"
+  ],
+  "notes": "Qualitative excerpts are abbreviated from the paper, not live inference. Transfer uses the separately trained joint20 Task x Stream variant. Author and publication metadata verified against arXiv:2611.36812. Public code URL remains unannounced.",
+  "publication": {
+    "arxiv_id": "2611.36812",
+    "abstract_url": "https://arxiv.org/abs/2611.36812",
+    "pdf_url": "https://arxiv.org/pdf/2611.36812",
+    "authors": [
+      "Lin Wu",
+      "Bowen Dang",
+      "Jinxian Zhou",
+      "Xiangyu Huang",
+      "Hengjin Zhu",
+      "Jianglin Lan"
+    ],
+    "published": "2026-11-27",
+    "version": "v1",
+    "project_url": "https://wulin97.github.io/interrole/",
+    "supplement_url": "https://arxiv.org/html/2611.36812v1"
+  },
+  "web_edits": {
+    "demo.mp4": "Opening card footer replaced with InterRole \u00b7 Research video for the public project page; submission source remains unchanged."
+  }
+}

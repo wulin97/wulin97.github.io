@@ -14,6 +14,19 @@ Humanoid Interaction is currently reserved for future public work.
 {% endcomment %}
 
 {% include publication-card.html
+  id="virgo"
+  tags="Humanoid interaction"
+  image="virgo.png"
+  title="VIRGO: A Visuomotor Generalist for Whole-Body Humanoid Interaction"
+  authors="Jinxian Zhou, <strong>Lin Wu</strong>, Xiangyu Huang, Yifan Sun, Siyuan Li, Peiqi Yu, Ziyu Xu, Changliu Liu"
+  venue="arXiv preprint"
+  project="https://virgo-humanoid.github.io/"
+  paper="https://arxiv.org/abs/2611.35328"
+  citation="6w59cyEAAAAJ:eQOLeE2rZwMC"
+  description=""
+%}
+
+{% include publication-card.html
   id="hoi-dyn"
   tags="Motion Generation"
   image="hoi-dyn.png"
