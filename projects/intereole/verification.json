@@ -1,0 +1,140 @@
+{
+  "checks": [
+    {
+      "name": "page initialized",
+      "passed": true
+    },
+    {
+      "name": "hero exchanges participant roles",
+      "passed": true
+    },
+    {
+      "name": "example follows swapped person",
+      "passed": true
+    },
+    {
+      "name": "case changes saved descriptions",
+      "passed": true
+    },
+    {
+      "name": "reader assigns target and partner",
+      "passed": true
+    },
+    {
+      "name": "relation has no target annotations",
+      "passed": true
+    },
+    {
+      "name": "Gemma paper metrics",
+      "passed": true
+    },
+    {
+      "name": "Gemma grounding metrics",
+      "passed": true
+    },
+    {
+      "name": "retrieval metric and fixed backbone",
+      "passed": true
+    },
+    {
+      "name": "2AFC metrics",
+      "passed": true
+    },
+    {
+      "name": "robot case switches both videos",
+      "passed": true
+    },
+    {
+      "name": "transfer swap video",
+      "passed": true
+    },
+    {
+      "name": "video dialog opens",
+      "passed": true
+    },
+    {
+      "name": "video dialog closes and pauses",
+      "passed": true
+    },
+    {
+      "name": "citation copies",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 1440",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 800",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 390",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow at 360",
+      "passed": true
+    },
+    {
+      "name": "mobile navigation opens",
+      "passed": true
+    },
+    {
+      "name": "mobile navigation closes on selection",
+      "passed": true
+    },
+    {
+      "name": "all images loaded",
+      "passed": true
+    }
+  ],
+  "browser_errors": [],
+  "additional_checks": [
+    "Arrow-key tab navigation",
+    "Reduced-motion disables autoplay and wave animation",
+    "All local media assets return HTTP 200"
+  ],
+  "publication_update_checks": [
+    {
+      "name": "official PDF used by all three paper links",
+      "passed": true
+    },
+    {
+      "name": "six verified authors present",
+      "passed": true
+    },
+    {
+      "name": "all verified affiliations present",
+      "passed": true
+    },
+    {
+      "name": "citation contains arXiv record and six authors",
+      "passed": true
+    },
+    {
+      "name": "citation metadata matches PDF",
+      "passed": true
+    },
+    {
+      "name": "updated BibTeX still copies",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow with authors at 1440px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow with authors at 800px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow with authors at 390px",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow with authors at 360px",
+      "passed": true
+    }
+  ]
+}

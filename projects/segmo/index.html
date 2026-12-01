@@ -94,12 +94,12 @@
               <span class="author-block">
                 <a href="https://wulin97.github.io/">Lin Wu</a><sup>2</sup>,</span>
               <span class="author-block">
-                <a href="https://scholar.google.com/citations?user=kpC2EG4AAAAJ&hl=en">Xiaohang Yang</a><sup>3</sup>,</span>
+                <a href="https://scholar.google.com/citations?user=kpC2EG4AAAAJ&hl=en">Xiaohang
+                  Yang</a><sup>3</sup>,</span>
               <span class="author-block">
                 <a href="https://www.cl.cam.ac.uk/~zy249/">Zheng Yuan</a><sup>1</sup>,</span>
               <span class="author-block">
-                <a
-                  href="https://scholar.google.com/citations?user=QsiSJkgAAAAJ&hl=zh-CN">Zhixiang Chen</a><sup>1</sup>
+                <a href="https://scholar.google.com/citations?user=QsiSJkgAAAAJ&hl=zh-CN">Zhixiang Chen</a><sup>1</sup>
               </span>
             </div>
 
@@ -144,8 +144,7 @@
                 </span>
                 <!-- Code Link. -->
                 <span class="link-block">
-                  <a href="https://wulin97.github.io/"
-                    class="external-link button is-normal is-rounded is-dark">
+                  <a href="https://wulin97.github.io/" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fab fa-github"></i>
                     </span>
@@ -192,16 +191,23 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              Generating 3D human motions from textual descriptions is an important research problem with broad applications in video games, virtual reality, and augmented reality. Recent methods align textual descriptions with human motion at the sequence level, neglecting the internal semantic structure of modalities. 
-              However, both motion descriptions and motion sequences can be naturally decomposed into smaller and semantically coherent segments, 
-              which can serve as the atomic alignment units to achieve finer-grained correspondence. 
-              Motivated by this, we propose SegMo, a novel Segment-aligned text-conditioned human Motion generation framework to achieve fine-grained text–motion alignment. Our framework consists of three modules: 
-              (1) Text Segment Extraction, which decomposes complex textual descriptions into temporally ordered phrases, each representing a simple atomic action; 
-              (2) Motion Segment Extraction, which partitions complete motion sequences into corresponding motion segments; and 
-              (3) Fine-grained Text–Motion Alignment, which aligns text and motion segments with contrastive learning. 
-              Extensive experiments demonstrate that SegMo improves the strong baseline on two widely used datasets, 
-              achieving an improved TOP1 score of 0.553 on the HumanML3D test set. 
-              Moreover, thanks to the learned shared embedding space for text and motion segments, 
+              Generating 3D human motions from textual descriptions is an important research problem with broad
+              applications in video games, virtual reality, and augmented reality. Recent methods align textual
+              descriptions with human motion at the sequence level, neglecting the internal semantic structure of
+              modalities.
+              However, both motion descriptions and motion sequences can be naturally decomposed into smaller and
+              semantically coherent segments,
+              which can serve as the atomic alignment units to achieve finer-grained correspondence.
+              Motivated by this, we propose SegMo, a novel Segment-aligned text-conditioned human Motion generation
+              framework to achieve fine-grained text–motion alignment. Our framework consists of three modules:
+              (1) Text Segment Extraction, which decomposes complex textual descriptions into temporally ordered
+              phrases, each representing a simple atomic action;
+              (2) Motion Segment Extraction, which partitions complete motion sequences into corresponding motion
+              segments; and
+              (3) Fine-grained Text–Motion Alignment, which aligns text and motion segments with contrastive learning.
+              Extensive experiments demonstrate that SegMo improves the strong baseline on two widely used datasets,
+              achieving an improved TOP1 score of 0.553 on the HumanML3D test set.
+              Moreover, thanks to the learned shared embedding space for text and motion segments,
               SegMo can also be applied to retrieval-style tasks such as motion grounding and motion-to-text retrieval.
             </p>
           </div>
@@ -221,10 +227,13 @@
             <img src="./static/images/framework.png" alt="Interpolate start reference image." width="100%">
             <p>
               <b>Left:</b> The Residual VQ-VAE encodes a continuous motion sequence into discrete motion tokens,
-              including base tokens and residual tokens, which will be generated by the mask transformer and residual transformer respectively. 
-              <b>Right:</b> The Mask Transformer predicts the masked base tokens conditioned on the textual description. 
-              To achieve segment-level fine-grained alignment, we introduce a Text Segment Extraction module and a Motion Segment Extraction module, 
-              which extract text and motion segments respectively, and align them through the Fine-grained Text-Motion Alignment module.
+              including base tokens and residual tokens, which will be generated by the mask transformer and residual
+              transformer respectively.
+              <b>Right:</b> The Mask Transformer predicts the masked base tokens conditioned on the textual description.
+              To achieve segment-level fine-grained alignment, we introduce a Text Segment Extraction module and a
+              Motion Segment Extraction module,
+              which extract text and motion segments respectively, and align them through the Fine-grained Text-Motion
+              Alignment module.
             </p>
           </div>
 
