@@ -8,10 +8,10 @@
     "massage-swapped.mp4": "videos/qualitative/case_massage_swap.mp4",
     "push-original.mp4": "videos/qualitative_supp/G001T001A007R011_normal.mp4",
     "push-swapped.mp4": "videos/qualitative_supp/G001T001A007R011_swap.mp4",
-    "retrieve-push-ours.mp4": "videos/retrieval/top1/push_interrole.mp4",
-    "retrieve-push-baseline.mp4": "videos/retrieval/top1/push_llammo_style.mp4",
-    "retrieve-pull-ours.mp4": "videos/retrieval/top1/pull_interrole.mp4",
-    "retrieve-pull-baseline.mp4": "videos/retrieval/top1/pull_llammo_style.mp4",
+    "retrieve-push-ours.mp4": "../two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G043T001A007R018__original/vertices.npz",
+    "retrieve-push-baseline.mp4": "../two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G046T001A007R014__original/vertices.npz",
+    "retrieve-pull-ours.mp4": "../two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G048T001A008R019__swapped/vertices.npz",
+    "retrieve-pull-baseline.mp4": "../two_person_no_prior/visualization/results/interx/smpl/axis_fixed/retrieval/G059T000A008R029__swapped/vertices.npz",
     "robot-push-ours.mp4": "figures/retrieval/top1_robot/G043T001A007R018__original__retarget_vs_rl.mp4",
     "robot-push-baseline.mp4": "figures/retrieval/top1_robot/G046T001A007R014__original__retarget_vs_rl.mp4",
     "robot-pull-ours.mp4": "figures/retrieval/top1_robot/G048T001A008R019__swapped__retarget_vs_rl.mp4",
@@ -48,5 +48,6 @@
   },
   "web_edits": {
     "demo.mp4": "Opening card footer replaced with InterRole \u00b7 Research video for the public project page; submission source remains unchanged."
-  }
+  },
+  "retrieval_geometry_note": "Web retrieval clips are rendered from axis_fixed geometry used by the final main_supp figures. Earlier same-named MP4 exports have a left/right reflection and must not be copied."
 }
