@@ -1,0 +1,98 @@
+[
+ {
+  "who": "reference",
+  "seed": null,
+  "motion": "fightAndSports1_subject1",
+  "start": 12.4,
+  "seconds": 8.0,
+  "lost": null
+ },
+ {
+  "who": "mse",
+  "seed": 0,
+  "motion": "fightAndSports1_subject1",
+  "start": 12.4,
+  "seconds": 8.0,
+  "lost": 3.0
+ },
+ {
+  "who": "meance",
+  "seed": 0,
+  "motion": "fightAndSports1_subject1",
+  "start": 12.4,
+  "seconds": 8.0,
+  "lost": null
+ },
+ {
+  "who": "reference",
+  "seed": null,
+  "motion": "fight1_subject5",
+  "start": 156.5,
+  "seconds": 8.0,
+  "lost": null
+ },
+ {
+  "who": "mse",
+  "seed": 2,
+  "motion": "fight1_subject5",
+  "start": 156.5,
+  "seconds": 8.0,
+  "lost": 3.0
+ },
+ {
+  "who": "meance",
+  "seed": 2,
+  "motion": "fight1_subject5",
+  "start": 156.5,
+  "seconds": 8.0,
+  "lost": null
+ },
+ {
+  "who": "reference",
+  "seed": null,
+  "motion": "walk2_subject3",
+  "start": 140.0,
+  "seconds": 8.0,
+  "lost": null
+ },
+ {
+  "who": "mse",
+  "seed": 2,
+  "motion": "walk2_subject3",
+  "start": 140.0,
+  "seconds": 8.0,
+  "lost": 3.0
+ },
+ {
+  "who": "meance",
+  "seed": 2,
+  "motion": "walk2_subject3",
+  "start": 140.0,
+  "seconds": 8.0,
+  "lost": null
+ },
+ {
+  "who": "reference",
+  "seed": null,
+  "motion": "walk1_subject5",
+  "start": 60.1,
+  "seconds": 8.0,
+  "lost": null
+ },
+ {
+  "who": "mse",
+  "seed": 3,
+  "motion": "walk1_subject5",
+  "start": 60.1,
+  "seconds": 8.0,
+  "lost": 3.0
+ },
+ {
+  "who": "meance",
+  "seed": 3,
+  "motion": "walk1_subject5",
+  "start": 60.1,
+  "seconds": 8.0,
+  "lost": null
+ }
+]
