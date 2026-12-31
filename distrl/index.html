@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How distributional critics learn</title>
+<meta name="description" content="An interactive, visual version of the paper Disentangling the Mechanisms of Distributional RL: Representation, Loss, and Bellman Backup.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c73e1d' d='M1 11h3v4H1zM6 2h3v13H6zM11 7h3v8h-3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=19">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Disentangling the Mechanisms of Distributional RL: Representation, Loss, and Bellman Backup</h1>
+    <p class="authors"><span>Lin Wu<sup>1,2</sup></span> <span>Zhihao Lin<sup>3</sup></span> <span>Zhilin He<sup>2</sup></span> <span>Jianglin Lan<sup>1</sup></span></p>
+    <p class="affil"><sup>1</sup>University of Glasgow &nbsp; <sup>2</sup>Carnegie Mellon University &nbsp; <sup>3</sup>The University of Osaka</p>
+    <p class="links"><a href="https://github.com/wulin97/DistRL">Code</a><a href="https://huggingface.co/UoGLinWU/DistRL">Data and trained agents</a><a href="#cite">Cite</a></p>
+    <h2>Same agent, four critics</h2>
+    <div class="stage" id="stage"></div>
+    <p class="cap light">Each critic changes one more thing than the one to its left. Numbers are final returns out of 1000, averaged over three seeds. Every clip shows the first 12 seconds of an episode with a median return, from the seed that moves most naturally.</p>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap scroll"><a href="#puzzle">The puzzle</a><a href="#where">Where</a><a href="#tasks">Tasks</a><a href="#why">Why</a><a href="#critic">In the critic</a><a href="#other">Other agents</a><a href="#takeaways">Takeaways</a></div></nav>
+
+<main>
+<section id="puzzle"><div class="wrap">
+  <p class="lead read">Distributional critics predict the whole distribution of the return, but they also help agents that act only on its mean. Why?</p>
+  <div class="two first"><div class="read">
+  <h2>The puzzle</h2>
+  <p>An actor–critic agent has two parts. The <b>critic</b> predicts how much reward an action will bring, and the <b>actor</b> learns to choose the actions that the critic values most. A scalar critic predicts one number, the expected return. C51, a standard distributional critic, predicts probabilities over 51 possible returns, called atoms.</p>
+  <p>The actor in our agents uses only the mean of these probabilities. The rest of the distribution never reaches it. So why does C51 still train better agents?</p>
+  <p>The difficulty is that moving from a scalar critic to C51 changes three things at once: how the value is <b>represented</b>, which <b>loss</b> trains it, and what the <b>Bellman backup</b> passes on from the next state. We change them one at a time.</p>
+  </div>
+  <figure><svg id="puz" class="chart" role="img" aria-label="A scalar critic and C51 pass the same single number to the actor, while the shape of the C51 distribution changes"></svg><figcaption class="under"><b>What reaches the actor?</b> The distribution of C51 changes its shape, but its mean stays the same. The actor receives the same number all the time. (Illustration, not measured data.)</figcaption></figure></div>
+</div></section>
+
+<section id="where" class="tint"><div class="wrap">
+  <div class="read"><h2>Where does the advantage come from?</h2>
+  <p>We build a ladder of four critics. Each step changes one part and keeps the actor, the network, the optimizer and all other settings. The changed part is marked in red.</p></div>
+  <div class="lwrap"><div class="ladder" id="ladder"></div><svg id="climb" role="img" aria-label="A ladder from Huber through Cat-Huber and MeanCE to C51, with one change per step"></svg></div>
+  <div class="demo">
+    <div class="read"><h3>Same mean, different shape</h3>
+    <p>The last step, from MeanCE to C51, changes only the target. Suppose the return from the next state is either 0 or 2. MeanCE first takes the mean and writes this one number as weights on the two nearest atoms. C51 keeps both outcomes. Their targets always have the same mean, so only the shape is new.</p>
+    <label class="range" for="q">Probability of return 2 <input type="range" id="q" min="0" max="1" step="0.005" value="0.625"><output id="qout"></output></label></div>
+    <div class="pair"><figure><figcaption><b class="c-mean_ce">MeanCE target</b></figcaption><svg id="tm" class="chart"></svg></figure><figure><figcaption><b class="c-c51">C51 target</b></figcaption><svg id="tc" class="chart"></svg></figure></div>
+  </div>
+  <div class="two">
+    <figure><figcaption><b>Final performance on 12 tasks.</b> Interquartile mean of return/1000, with 95% bootstrap intervals over seeds.</figcaption><svg id="iqm" class="chart"></svg></figure>
+    <div class="read">
+      <h3>Probabilities alone do not help</h3>
+      <p>Cat-Huber predicts a distribution, but its loss sees only the mean. It falls from 0.748 to 0.662 and is below Huber on ten of the twelve tasks.</p>
+      <h3>The loss brings the gain</h3>
+      <p>MeanCE has the same output and the same scalar target. Only its loss is different, and the score rises to 0.911.</p>
+      <h3>The full distribution adds little</h3>
+      <p>C51 also passes on the whole distribution of the next state, and stays at 0.910. On the DMC tasks it does add a small gain, 0.018, and improves on MeanCE in all six.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="tasks"><div class="wrap">
+  <div class="read"><h2>Twelve tasks, from dogs to a humanoid robot</h2>
+  <p>The gain from the loss appears on every task: MeanCE is above Cat-Huber on all twelve. Six tasks come from the DeepMind Control Suite (DMC) and six from HumanoidBench, where a Unitree H1 robot with hands has to move or keep its balance. Switch the critic to see all twelve agents change. Tasks are ordered by how much MeanCE gains over Huber.</p></div>
+  <div class="seg" id="wallm" role="group" aria-label="Critic shown"></div>
+  <div class="wall" id="wall"></div>
+  <p class="cap">Numbers are final returns, averaged over three seeds. Clips are chosen as above.</p>
+  <figure class="wide"><figcaption><b>Final return on every task.</b> Lines are means and dots are seeds. Critics trained with cross-entropy lead most clearly on Humanoid-Walk and H1-Slide. On Dog-Stand, every critic does well.</figcaption><div class="key" id="retkey"></div><svg id="ret" class="chart"></svg></figure>
+</div></section>
+
+<section id="why" class="tint"><div class="wrap">
+  <div class="read"><h2>Why is cross-entropy so effective?</h2>
+  <p>The gain comes from the loss, but would any loss that compares distributions bring it? To find out, we compare cross-entropy (CE) with the <b>Brier score</b>. Both are strictly proper scoring rules: given the same targets, they are minimized by the same probabilities. They agree on where training should end and differ only in how they lead the critic there.</p>
+  <div class="eq"><span><i>S</i><sub>CE</sub> = −∑<sub>k</sub> <i>m<sub>k</sub></i> log <i>p<sub>k</sub></i></span><span><i>S</i><sub>Brier</sub> = ∑<sub>k</sub> (<i>p<sub>k</sub></i> − <i>m<sub>k</sub></i>)²</span></div>
+  <p class="cap"><i>p</i> is the prediction of the critic and <i>m</i> is the target.</p></div>
+  <div class="demo">
+    <div class="read"><h3>A push that does not fade</h3>
+    <p>Here the target is atom 2, but the critic gives it only a small probability. The arrows show how strongly each loss pushes this probability up. Then both losses correct the critic.</p>
+    <label class="range" for="p0">Probability of the target <input type="range" id="p0" min="-3" max="-0.31" step="0.01" value="-2"><output id="pout"></output></label>
+    <p class="explain" id="pushtext"></p></div>
+    <div class="pair"><figure><figcaption><b class="c-cat_brier">Brier</b></figcaption><svg id="pb" class="chart"></svg></figure><figure><figcaption><b class="c-mean_ce">CE</b></figcaption><svg id="pc" class="chart"></svg></figure>
+    <figure class="span"><figcaption><b>Probability of the target while training.</b> Computed in your browser: gradient descent on the logits, learning rate 1 for both.</figcaption><svg id="traj" class="chart"></svg></figure></div>
+  </div>
+  <div class="read"><p>The reason is one factor. The softmax multiplies every signal by the predicted probability. The gradient of CE cancels this factor, and the plain error remains. The Brier score does not cancel it, so an atom that the critic considers unlikely receives almost no correction, even when it is exactly the atom that the target points to.</p>
+  <div class="eq"><span><i>g</i><sup>CE</sup> = <i>p<sub>k</sub></i> − <i>m<sub>k</sub></i></span><span><i>g</i><sup>Brier</sup> = 2 <b class="hot"><i>p<sub>k</sub></i></b> [(<i>p<sub>k</sub></i> − <i>m<sub>k</sub></i>) − ∑<sub>j</sub> <i>p<sub>j</sub></i>(<i>p<sub>j</sub></i> − <i>m<sub>j</sub></i>)]</span></div>
+  <p>In reinforcement learning, such targets can arise whenever an agent discovers returns that its critic has so far considered unlikely.</p></div>
+
+  <h3 class="gap">Watch it matter in training</h3>
+  <div class="read"><p>Both agents learn Humanoid-Walk from scratch with the same representation and the same targets. Only the loss differs. From left to right, the agents train longer. With CE, the agent first learns to get up and then to walk. With the Brier score, it does neither within 500k steps.</p></div>
+  <div class="stage light" id="tgrid"></div>
+  <p class="cap">Clips: one pair of agents trained from the same random seed, seconds 5 to 15 of an episode with a median return. Numbers are their mean returns at that step. Curves: all ten seeds (thin) and their mean (thick). With CE, nine of ten seeds end above a return of 200; with the Brier score, one does.</p>
+
+  <figure class="wide"><figcaption><b>The advantage is not only a better start.</b> Both losses continue from the same partly trained agent on Humanoid-Walk. The gray line is the shared past, and the dashed line is the checkpoint where only the loss changes. Lines are means over five to fifteen runs.</figcaption><div class="key" id="forkkey"></div><div class="forks" id="forks"></div></figure>
+</div></section>
+
+<section id="critic"><div class="wrap">
+  <div class="read"><h2>What does cross-entropy change in the critic?</h2>
+  <p>CE keeps its error signal strong when the critic is most wrong. But this signal does not improve the agent directly. It passes through the optimizer, updates the layers of the critic, and reaches the actor through the values. We follow it along this path.</p></div>
+  <ol class="path" id="flow"><li><b>Loss</b><span>sends an error signal</span></li><li><b>Optimizer</b><span>turns it into an update</span></li><li><b>Shared layers</b><span>learn features</span></li><li><b>Output layer</b><span>gives the values</span></li><li><b>Actor</b><span>follows the values</span></li></ol>
+
+  <div class="two">
+    <div class="read"><h3>It corrects errors sooner, even under Adam</h3>
+    <p>Adam, the optimizer of our agents, rescales every gradient, so a loss that is weaker only by a constant factor would learn equally fast. To see what remains, we refit an old critic on fixed data, where only the loss differs. After 100 updates at the learning rate of our agents, a median of 23% of the error is left with CE and 56% with the Brier score.</p>
+    <p>The difference lies in the shared layers. If only they are updated, CE keeps most of its advantage. If only the output layer is updated, the advantage disappears.</p></div>
+    <figure><figcaption><b>Remaining error, Brier relative to CE.</b> Above 1, CE is faster. Geometric means over 26 cases.</figcaption><svg id="refit" class="chart"></svg></figure>
+  </div>
+  <div class="part2"><div class="two first"><div class="read"><h3>Better features help even a Huber critic</h3>
+    <p>If CE works through the shared layers, their features should also help another critic. We keep a scalar Huber critic and add a second output layer that is trained with CE. It can help the agent only through the features in the shared layers. On four of five tasks, this recovers about half of the advantage of MeanCE or more. The same extra layer trained with the Huber loss or the Brier score helps much less, so what helps is the signal of CE. On H1-Slide, it recovers nothing.</p></div><svg id="auxfig" class="sch" viewBox="0 0 460 250" role="img" aria-label="A Huber critic with an extra output layer. Both losses train the shared layers, and the actor uses only the Huber output layer."></svg></div>
+    <figure><figcaption><b>Learning speed when an extra output layer is added to a Huber critic.</b> Bars show the mean area under the learning curve (AUC), which is larger when the return rises earlier. The extra layer trains only the shared layers. The actor never sees it. Each task has its own scale.</figcaption><div class="key" id="auxkey"></div><div class="forks" id="aux"></div></figure></div>
+  <div class="part2"><div class="two first"><div class="read"><h3>Either part helps, both work best</h3>
+    <p>Are the features all that matters? We train the shared layers and the output layer with different losses. On Humanoid-Walk, CE in one part is enough. On the two other tasks, CE in both parts gives the highest mean, and more is lost without CE in the shared layers than in the output layer.</p></div><svg id="splfig" class="sch" viewBox="0 0 460 250" role="img" aria-label="A critic whose shared layers and output layer are trained by separate losses, in all four combinations of CE and Brier."></svg></div>
+    <figure><figcaption><b>AUC when each part has its own loss.</b> Bars and numbers are means, dots are seeds. Each task has its own scale.</figcaption><div class="key" id="splkey"></div><div class="three tight" id="spl"></div></figure></div>
+  <div class="two">
+    <figure><figcaption><b>Agreement between critic and simulator on nearby actions.</b> Kendall’s τ after 1M steps, three seeds. At zero, the ranking is no better than random.</figcaption><div class="key" id="rankkey"></div><svg id="rank" class="chart"></svg></figure>
+    <div class="read"><h3>The actor gets a better guide</h3>
+    <p>The last stop is the actor. It improves by moving toward nearby actions that the critic values more. This helps only if these actions are indeed better. We let the critic rank 16 similar actions, then play out each of them in the simulator and compare the two orders.</p>
+    <p>Huber and Cat-Huber rank almost at random. MeanCE and C51 rank better than Huber on every task and seed. The Brier critic does not: on H1-Slide after 500k steps, its τ is −0.09, against 0.06 for MeanCE.</p></div>
+  </div>
+</div></section>
+
+<section id="other" class="tint"><div class="wrap">
+  <div class="read"><h2>Does it carry over to other agents?</h2>
+  <p>Our explanation asks only for a critic that is trained toward a target and an actor that follows it. We therefore change the loss in two other agents.</p></div>
+  <div class="two top">
+    <figure><figcaption><b>Soft actor–critic (SAC).</b> Mean AUC over five seeds. The policy is stochastic and its entropy enters the target.</figcaption><div class="key" id="sackey"></div><svg id="sac" class="chart"></svg><p class="after">In SAC, MeanCE has a higher mean than Huber and Brier on all four tasks. C51 adds a smaller further gain.</p></figure>
+    <figure><figcaption><b>SuperMimic, a model-based agent.</b> Training return while a Unitree G1 robot learns to follow motions in imagined steps. Means over five seeds.</figcaption><div class="key" id="smkey"></div><div class="pair" id="sm"></div><p class="after">In SuperMimic, the actor relies on the critic more when it imagines fewer steps. This is where MeanCE helps more: its return, averaged over training, is higher by 1.93 with 16 steps, in all five seeds, and by 0.20 with 32 steps.</p></figure>
+  </div>
+  <h3 class="gap">Watch the robot follow a motion</h3>
+  <p class="read" id="robottext">After training with 16 imagined steps, the robot follows recorded human motions on its own. Here are four motions where the critics differ clearly. The numbers count the seeds, out of five, that complete the full motion. Averaged over all 40 motions, MeanCE scores higher in every seed.</p>
+  <div class="stage light" id="robot"></div>
+</div></section>
+
+<section id="takeaways" class="end"><div class="wrap">
+  <h2>What makes distributional critics successful is less what they predict than how they are trained</h2>
+  <div class="three">
+    <div><h3>For applications</h3><p>MeanCE is a simple and strong default critic. It changes only the output and the loss, and keeps the scalar target.</p></div>
+    <div><h3>For new distributional methods</h3><p>Compare with MeanCE as well as with a scalar critic. It shows whether a gain comes from the distribution or from the loss.</p></div>
+    <div><h3>For designing losses</h3><p>Two losses can share an optimum and still train very different agents. How a loss corrects errors on the way matters just as much.</p></div>
+  </div>
+  <div id="cite"><h3>Cite</h3><pre id="bib">@misc{wu2026disentangling,
+  title  = {Disentangling the Mechanisms of Distributional {RL}:
+            Representation, Loss, and {Bellman} Backup},
+  author = {Wu, Lin and Lin, Zhihao and He, Zhilin and Lan, Jianglin},
+  year   = {2026},
+  url    = {https://github.com/wulin97/DistRL}
+}</pre><button id="copy" class="ghost">Copy</button></div>
+</div></section>
+</main>
+<script src="data.js?v=19"></script>
+<script src="main.js?v=19"></script>
+</body></html>
