@@ -19,7 +19,7 @@
     <p class="links"><a href="https://github.com/wulin97/DistRL">Code</a><a href="https://huggingface.co/UoGLinWU/DistRL">Data and trained agents</a><a href="#cite">Cite</a></p>
     <h2>Same agent, four critics</h2>
     <div class="stage" id="stage"></div>
-    <p class="cap light">Each critic changes one more thing than the one to its left. Numbers are final returns out of 1000, averaged over three seeds. Every clip shows the first 12 seconds of an episode with a median return, from the seed that moves most naturally.</p>
+    <p class="cap light">Each critic changes one more thing than the one to its left. Numbers are final returns out of 1000, averaged over three seeds. Every clip shows the first 12 seconds of an episode with a median return.</p>
   </div>
 </header>
 
@@ -62,7 +62,7 @@
 
 <section id="tasks"><div class="wrap">
   <div class="read"><h2>Twelve tasks, from dogs to a humanoid robot</h2>
-  <p>The gain from the loss appears on every task: MeanCE is above Cat-Huber on all twelve. Six tasks come from the DeepMind Control Suite (DMC) and six from HumanoidBench, where a Unitree H1 robot with hands has to move or keep its balance. Switch the critic to see all twelve agents change. Tasks are ordered by how much MeanCE gains over Huber.</p></div>
+  <p>The gain from the loss appears on every task: MeanCE is above Cat-Huber on all twelve. Six tasks come from the DeepMind Control Suite (DMC) and six from HumanoidBench, where a Unitree H1 robot with hands has to move or keep its balance. Switch the critic to see all twelve agents change.</p></div>
   <div class="seg" id="wallm" role="group" aria-label="Critic shown"></div>
   <div class="wall" id="wall"></div>
   <p class="cap">Numbers are final returns, averaged over three seeds. Clips are chosen as above.</p>
@@ -139,8 +139,7 @@
     <div><h3>For designing losses</h3><p>Two losses can share an optimum and still train very different agents. How a loss corrects errors on the way matters just as much.</p></div>
   </div>
   <div id="cite"><h3>Cite</h3><pre id="bib">@misc{wu2026disentangling,
-  title  = {Disentangling the Mechanisms of Distributional {RL}:
-            Representation, Loss, and {Bellman} Backup},
+  title  = {Disentangling the Mechanisms of Distributional {RL}: Representation, Loss, and {Bellman} Backup},
   author = {Wu, Lin and Lin, Zhihao and He, Zhilin and Lan, Jianglin},
   year   = {2026},
   url    = {https://github.com/wulin97/DistRL}
